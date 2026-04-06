@@ -53,11 +53,10 @@ def load_model():
         global current_model
         
         # Load the base model only (no LoRA adapters, avoids PEFT requirement)
-        current_model = StableDiffusionXLPipeline.from_pretrained(
-            "fluently/Fluently-XL-Final",
-            torch_dtype=torch.float16,
-            use_safetensors=True,
-        ).to("cuda")
+        current_model = DiffusionPipeline.from_pretrained(
+            "black-forest-labs/FLUX.1-schnell", 
+            dtype=torch.bfloat16, 
+            device_map="cuda")
     
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] [success] Model loaded!')
     except Exception as e:
